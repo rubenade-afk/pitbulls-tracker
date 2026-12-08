@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pitbulls Varonil">
+<title>Campamento Varonil • Fuerza & Explosión • Pitbulls Flag</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #181b20;
+    --card-done: #131519;
+    --border: #2a2f38;
+    --text: #f8fafc;
+    --muted: #a1a1aa;
+    --light-gray: #e4e4e7;
+    --red: #dc2626;
+    --red-hover: #ef4444;
+    --red-soft: rgba(220, 38, 38, 0.16);
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --safe-top: env(safe-area-inset-top, 14px);
+    --safe-bottom: env(safe-area-inset-bottom, 18px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.44;
+    padding-top: calc(var(--safe-top) + 8px);
+    padding-bottom: calc(var(--safe-bottom) + 105px);
+    overscroll-behavior-y: none;
+  }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .brand h1 {
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .brand p {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--light-gray);
+    border-radius: 10px;
+    padding: 7px 9px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.15s ease;
+  }
+
+  .icon-btn.active-view, .icon-btn.guide-nutri-btn {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+  }
+
+  .player-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .player-row-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .player-bar span {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .player-input-wrap input, .player-input-wrap select {
+    width: 100%;
+    background: #121418;
+    border: 1px solid var(--border);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .week-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .week-nav-btn {
+    background: var(--red);
+    border: none;
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .week-nav-btn:disabled {
+    background: #27272a;
+    color: #71717a;
+    cursor: default;
+  }
+
+  .week-info {
+    text-align: center;
+    padding: 0 6px;
+  }
+
+  .week-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .week-phase {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--light-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 1px;
+  }
+
+  .day-tabs {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    position: sticky;
+    top: calc(var(--safe-top) + 2px);
+    z-index: 20;
+    background: rgba(15, 17, 21, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 6px 0;
+    margin-bottom: 10px;
+  }
+
+  .day-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 6px 1px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .day-btn .d-name {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .day-btn .d-sub {
+    display: block;
+    font-size: 0.54rem;
+    font-weight: 600;
+    margin-top: 1px;
+    opacity: 0.9;
+  }
+
+  .day-btn.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+  }
+
+  .progress-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mascot-avatar {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #121418;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .prog-info-wrap {
+    flex: 1;
+  }
+
+  .prog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+
+  .prog-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--light-gray);
+  }
+
+  .prog-stats {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .prog-track {
+    height: 8px;
+    background: #27272a;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 100%;
+    background: var(--red);
+    width: 0%;
+    transition: width 0.25s ease;
+    border-radius: 999px;
+  }
+
+  .habits-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 12px;
+    margin-bottom: 14px;
+  }
+
+  .habits-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .habits-header span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--light-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .habits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .habit-chip {
+    background: #121418;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .habit-chip.checked {
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.12);
+  }
+
+  .h-box {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border-radius: 5px;
+    border: 2px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: transparent;
+  }
+
+  .habit-chip.checked .h-box {
+    background: var(--green);
+    border-color: var(--green);
+    color: #052e16;
+  }
+
+  .h-text strong {
+    display: block;
+    font-size: 0.75rem;
+    color: #ffffff;
+  }
+
+  .h-text small {
+    display: block;
+    font-size: 0.63rem;
+    color: var(--muted);
+  }
+
+  .task-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+    transition: all 0.15s ease;
+  }
+
+  .task-card.done {
+    background: var(--card-done);
+    border-color: rgba(34, 197, 94, 0.35);
+    opacity: 0.68;
+  }
+
+  .task-card.non-negotiable {
+    border-left: 4px solid var(--red);
+  }
+
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    cursor: pointer;
+  }
+
+  .chk-box {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 7px;
+    border: 2px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: transparent;
+    margin-top: 1px;
+  }
+
+  .task-card.done .chk-box {
+    background: var(--green);
+    border-color: var(--green);
+    color: #052e16;
+  }
+
+  .task-content {
+    flex: 1;
+  }
+
+  .task-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .task-card.done .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .task-meta {
+    font-size: 0.75rem;
+    color: var(--light-gray);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .tags-row {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+
+  .pillar-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #27272a;
+    color: var(--light-gray);
+  }
+
+  .pillar-tag.req-tag {
+    background: var(--red-soft);
+    color: #fca5a5;
+    border: 1px solid rgba(220, 38, 38, 0.35);
+  }
+
+  .task-btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 9px;
+    padding-left: 35px;
+    flex-wrap: wrap;
+  }
+
+  .mini-btn {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-btn.active-tab, .mini-btn.timer {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+  }
+
+  .detail-panel {
+    display: none;
+    margin-top: 8px;
+    margin-left: 35px;
+    padding: 9px 11px;
+    background: #121418;
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.78rem;
+    color: var(--light-gray);
+  }
+
+  .detail-panel.open {
+    display: block;
+  }
+
+  .feel-good {
+    color: #86efac;
+    font-weight: 700;
+    display: block;
+    margin-top: 5px;
+  }
+
+  .feel-bad {
+    color: #fca5a5;
+    font-weight: 700;
+    display: block;
+    margin-top: 3px;
+  }
+
+  .mini-screenshot-dash {
+    background: linear-gradient(135deg, #181b20, #121418);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+
+  .msd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .msd-title {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .msd-badge {
+    background: var(--red-soft);
+    color: #fca5a5;
+    border: 1px solid rgba(220,38,38,0.4);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.65rem;
+    font-weight: 800;
+  }
+
+  .msd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+
+  .msd-box {
+    background: #0f1115;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 4px;
+  }
+
+  .msd-val {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .msd-lbl {
+    font-size: 0.6rem;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .msd-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.68rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+  }
+
+  .checkin-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 14px;
+  }
+
+  .checkin-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .input-group select {
+    width: 100%;
+    background: #121418;
+    border: 1px solid var(--border);
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  #dashboard-view {
+    display: none;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .kpi-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 6px;
+    text-align: center;
+  }
+
+  .kpi-val {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .kpi-lbl {
+    font-size: 0.64rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .dash-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .dash-card h3 {
+    font-size: 0.84rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .habit-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .h-stat-box {
+    background: #121418;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+
+  .h-stat-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .h-stat-bar {
+    height: 6px;
+    background: #27272a;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .h-stat-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .bars-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    height: 130px;
+    padding: 18px 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    cursor: pointer;
+  }
+
+  .bar-pct {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--light-gray);
+    margin-bottom: 4px;
+  }
+
+  .bar-stick {
+    width: 100%;
+    max-width: 44px;
+    background: #27272a;
+    border-radius: 7px 7px 0 0;
+    min-height: 6px;
+    transition: height 0.3s ease;
+  }
+
+  .bar-lbl {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .bar-col.current .bar-lbl {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+  }
+
+  .pillar-row {
+    margin-bottom: 9px;
+  }
+
+  .pillar-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .pillar-track {
+    height: 7px;
+    background: #27272a;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .pillar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .week-row-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    background: #121418;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 0.76rem;
+    cursor: pointer;
+  }
+
+  .badge-pill {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.68rem;
+  }
+
+  .timer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 17, 21, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 9px 14px calc(var(--safe-bottom) + 6px);
+    z-index: 30;
+  }
+
+  .timer-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .timer-clock {
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    min-width: 62px;
+  }
+
+  .timer-btns {
+    display: flex;
+    gap: 5px;
+  }
+
+  .t-btn {
+    background: var(--red);
+    border: none;
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .t-btn.stop {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    color: var(--light-gray);
+  }
+
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-bg.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #181b20;
+    border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 560px;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 18px 16px calc(var(--safe-bottom) + 20px);
+  }
+
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .close-btn {
+    background: var(--red);
+    border: none;
+    color: #ffffff;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .nutri-card {
+    background: #121418;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-bottom: 9px;
+  }
+
+  .nutri-card h4 {
+    font-size: 0.85rem;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .nutri-card p, .nutri-card li {
+    font-size: 0.78rem;
+    color: var(--light-gray);
+  }
+
+  .nutri-inputs-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .nutri-inputs-row input, .nutri-inputs-row select {
+    width: 100%;
+    background: #181b20;
+    border: 1.5px solid var(--border);
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .portion-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 10px 0;
+  }
+
+  .p-pill {
+    background: #181b20;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 5px;
+    text-align: center;
+  }
+
+  .p-pill strong {
+    display: block;
+    font-size: 0.92rem;
+    color: #ffffff;
+  }
+
+  .p-pill span {
+    font-size: 0.64rem;
+    color: var(--muted);
+  }
+
+  .step-box {
+    background: #121418;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: var(--light-gray);
+  }
+
+  .backup-area {
+    width: 100%;
+    height: 75px;
+    background: #0f1115;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 0.7rem;
+    margin-top: 8px;
+  }
+</style>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pitbulls Varonil">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzE4MWIyMCIvPjxwYXRoIGQ9Ik0zNSA0Mkw3MiA2MkgxMjBMMTU3IDQyTDE0NyA5NlExNDcgMTUwIDk2IDE2MFE0NSAxNTAgNDUgOTZaIiBmaWxsPSIjZGMyNjI2Ii8+PHBhdGggZD0iTTYwIDk5TDgzIDEwNU0xMzIgOTlMMTA5IDEwNSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNzkgMTI5UTk2IDExMSAxMTMgMTI5IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjciIGZpbGw9Im5vbmUiLz48L3N2Zz4=">
+<style>
+  /* Estilos para el banner de instalación PWA */
+  .pwa-install-banner {
+    display: none;
+    position: fixed;
+    bottom: 75px;
+    left: 14px;
+    right: 14px;
+    max-width: 532px;
+    margin: 0 auto;
+    background: #181b20;
+    border: 1.5px solid var(--red);
+    border-radius: 16px;
+    padding: 12px 14px;
+    z-index: 45;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .pwa-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pwa-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    background: var(--red);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+  .pwa-text {
+    flex: 1;
+  }
+  .pwa-text h4 {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .pwa-text p {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .pwa-btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pwa-btn-install {
+    background: var(--red);
+    border: none;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pwa-btn-close {
+    background: #27272a;
+    border: none;
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+<style>@media(max-width:460px){header{flex-wrap:wrap}.top-actions{flex-wrap:wrap}.brand{width:100%}} input,select,textarea{font-size:16px!important}</style>
+<meta name="theme-color" content="#0f1115">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+
+<body>
+
+<div class="container">
+  <div id="storage-warning" hidden style="padding:8px;color:#fca5a5;font-size:.75rem">Guardado no disponible. Usa Datos para respaldar tu avance antes de salir.</div>
+  <header>
+    <div class="brand">
+      <h1>Campamento Varonil • Fuerza & Explosión</h1>
+      <p>Off-Season • Pitbulls Flag Football</p>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="toggleInfo(true)" style="background:var(--red); color:#fff; border-color:var(--red);">💾 Datos</button>
+      <button class="icon-btn guide-nutri-btn" onclick="toggleNutri(true)">🍎 Guía</button>
+      <button class="icon-btn" id="btn-view-tracker" onclick="switchView('tracker')">📋 Plan</button>
+      <button class="icon-btn" id="btn-view-dash" onclick="switchView('dashboard')">📊 Logros</button>
+    </div>
+  </header>
+
+  <div class="player-bar">
+    <span>👤 Perfil del Atleta:</span>
+    <div class="player-row-inputs">
+      <div class="player-input-wrap">
+        <input type="text" id="inp-player-name" placeholder="Tu Nombre o Alias..." oninput="savePlayerMeta()">
+      </div>
+      <div class="player-input-wrap">
+        <select id="inp-mode-gym" onchange="savePlayerMeta(); renderTracker();">
+          <option value="gym">🏋️‍♂️ Gym (Mancuernas / Pesas)</option>
+          <option value="casa">🏠 Casa (Mochila / Peso Corporal)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="tracker-view">
+    <div class="week-bar">
+      <button class="week-nav-btn" id="prev-week-btn" onclick="changeWeek(-1)">◀</button>
+      <div class="week-info">
+        <div class="week-title" id="week-title">Semana 1 • Base Atlética</div>
+        <div class="week-phase" id="week-phase">Fuerza Base & Potencia de Salida</div>
+      </div>
+      <button class="week-nav-btn" id="next-week-btn" onclick="changeWeek(1)">▶</button>
+    </div>
+
+    <nav class="day-tabs">
+      <button class="day-btn active" id="dtab-lun" onclick="selectDay('lun')"><span class="d-name">LUN</span><span class="d-sub">Tren Sup</span></button>
+      <button class="day-btn" id="dtab-mar" onclick="selectDay('mar')"><span class="d-name">MAR</span><span class="d-sub">Cardio</span></button>
+      <button class="day-btn" id="dtab-mie" onclick="selectDay('mie')"><span class="d-name">MIÉ</span><span class="d-sub">Pierna</span></button>
+      <button class="day-btn" id="dtab-jue" onclick="selectDay('jue')"><span class="d-name">JUE</span><span class="d-sub">Agilidad</span></button>
+      <button class="day-btn" id="dtab-vie" onclick="selectDay('vie')"><span class="d-name">VIE</span><span class="d-sub">Full Body</span></button>
+      <button class="day-btn" id="dtab-sab" onclick="selectDay('sab')"><span class="d-name">SÁB</span><span class="d-sub">Core/Mob</span></button>
+      <button class="day-btn" id="dtab-dom" onclick="selectDay('dom')"><span class="d-name">DOM</span><span class="d-sub">Libre</span></button>
+    </nav>
+
+    <div class="progress-card">
+      <div id="mascot-box" class="mascot-avatar"></div>
+      <div class="prog-info-wrap">
+        <div class="prog-header">
+          <span class="prog-label" id="day-focus-label">Fuerza Superior Explosiva</span>
+          <span class="prog-stats" id="week-prog-text">Sem: 0% • Hoy: 0/0</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="week-prog-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="habits-card">
+      <div class="habits-header">
+        <span>⚡ Hábitos & Nutrición Diaria</span>
+        <button class="mini-btn" style="padding:3px 8px; font-size:0.65rem;" onclick="toggleNutri(true)">Ver Guía & Déficit/Volumen →</button>
+      </div>
+      <div class="habits-grid" id="daily-habits-grid"></div>
+    </div>
+
+    <div id="tasks-container"></div>
+
+    <div class="checkin-card">
+      <div class="checkin-title">🛡️ Chequeo de Carga Articular & Fatiga (Semanal)</div>
+      <div class="input-group">
+        <label>¿Cómo responden tus hombros, rodillas y sistema nervioso?</label>
+        <select id="inp-fatigue" onchange="saveWeekMetrics()">
+          <option value="">Selecciona tu estado físico...</option>
+          <option value="1">1 - Recuperado al 100% / Explosivo y fresco</option>
+          <option value="2">2 - Buen tono muscular / Cansancio normal de entrenamiento</option>
+          <option value="3">3 - Pesadez moderada / Dormir mejor o estirar más</option>
+          <option value="4">4 - Sobrecarga articular leve (bajar peso, mantener velocidad)</option>
+          <option value="5">5 - Fatiga alta / Descansar o ajustar cargas</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mini-screenshot-dash">
+      <div class="msd-header">
+        <span class="msd-title">📸 Pitbulls Varonil Card</span>
+        <span class="msd-badge" id="msd-player-tag">Atleta: Sin Nombre</span>
+      </div>
+      <div class="msd-grid">
+        <div class="msd-box">
+          <div class="msd-val" id="msd-week-num">Sem 1</div>
+          <div class="msd-lbl">Fase</div>
+        </div>
+        <div class="msd-box">
+          <div class="msd-val" id="msd-wk-pct">0%</div>
+          <div class="msd-lbl">Cumplimiento</div>
+        </div>
+        <div class="msd-box">
+          <div class="msd-val" id="msd-habits-count">0/4</div>
+          <div class="msd-lbl">Hábitos Hoy</div>
+        </div>
+      </div>
+      <div class="msd-footer">
+        <span>Pitbulls Flag Varonil • Off-Season</span>
+        <span style="color:var(--green); font-weight:700;" id="msd-status-text">¡Activado! 🚀</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="dashboard-view">
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpi-avg">0%</div>
+        <div class="kpi-lbl">Cumplimiento Global</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpi-best-wk">-</div>
+        <div class="kpi-lbl">Mejor Semana</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpi-countdown">4 sem</div>
+        <div class="kpi-lbl">Ciclo Actual</div>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <h3>
+        <span>📊 Avance del Programa (4 Semanas)</span>
+        <span style="font-size:0.66rem; color:var(--muted);">Toca barra para cambiar</span>
+      </h3>
+      <div class="bars-wrap" id="weekly-bars"></div>
+      <div style="display:flex; gap:12px; margin-top:10px; font-size:0.68rem; color:var(--muted);">
+        <span>🟢 ≥85% Elite</span>
+        <span>🟡 65–84% Titular</span>
+        <span>🔴 &lt;65% Rotación</span>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <h3>⚡ Consistencia de Hábitos (Semana Actual)</h3>
+      <div class="habit-stats-grid" id="habit-stats-grid"></div>
+    </div>
+
+    <div class="dash-card">
+      <h3>🎯 Desglose por Categoría (Semana Actual)</h3>
+      <div id="pillars-container"></div>
+    </div>
+
+    <div class="dash-card">
+      <h3>🗓️ Resumen de Ciclos</h3>
+      <div id="weeks-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="timer-bar">
+  <div class="timer-inner">
+    <div class="timer-clock" id="timer-clock">00:00</div>
+    <div class="timer-btns">
+      <button class="t-btn" onclick="startTimer(30)">30s</button>
+      <button class="t-btn" onclick="startTimer(45)">45s</button>
+      <button class="t-btn" onclick="startTimer(60)">60s</button>
+      <button class="t-btn" onclick="startTimer(90)">90s</button>
+      <button class="t-btn stop" onclick="stopTimer()">Stop</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="nutri-modal" onclick="if(event.target===this) toggleNutri(false)">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="font-size:1.02rem; color:#ffffff;">🍎 Guía Nutricional, Déficit Sutil & Sin Bulking</h2>
+      <button class="close-btn" onclick="toggleNutri(false)">✕</button>
+    </div>
+
+    <div class="nutri-card" style="border-color: rgba(220,38,38,0.45);">
+      <h4>📏 Parámetros del Atleta (Peso & Estatura)</h4>
+      <p>Esto no es una dieta restrictiva, es una <strong>guía de rendimiento</strong>. 
+      <br>• Si estás <strong>arriba de tu peso ideal</strong>, aplicamos un <em>déficit MUY pequeño</em> para definición limpia.
+      <br>• Si estás <strong>abajo de tu peso</strong>, <em>cero bulking sucio</em>: mantenemos recomposición o superávit mínimo hipercontrolado.</p>
+      
+      <div class="nutri-inputs-row">
+        <input type="number" id="inp-weight" placeholder="Peso actual (ej. 78 kg)" oninput="calcPortions()">
+        <input type="number" id="inp-height" placeholder="Estatura en cm (ej. 175)" oninput="calcPortions()">
+      </div>
+      
+      <div class="portion-pills" id="portion-results">
+        <div class="p-pill"><strong id="res-prot">~140g</strong><span>Proteína / día</span></div>
+        <div class="p-pill"><strong id="res-carb">~250g</strong><span>Carbos / día</span></div>
+        <div class="p-pill"><strong id="res-water">3.0 L</strong><span>Agua mínima</span></div>
+      </div>
+      <p style="font-size:0.74rem; color:#ffffff; margin-top:6px;" id="portion-visual-tip">💡 <strong>Estrategia calculada:</strong> Ingresa tus datos para ajustar tus gramos diarios de proteína y carbohidratos limpios.</p>
+    </div>
+
+    <div class="nutri-card">
+      <h4>🥩 1. Fuentes Proteicas de Alta Calidad</h4>
+      <p>Prioriza carne magra, huevo, pescado y lácteos de calidad:</p>
+      <ul style="padding-left:16px; margin-top:4px;" id="dynamic-prot-options">
+        <li><strong>Carne Molida / Arrachera Magra:</strong> Excelente fuente de creatina natural y hierro.</li>
+        <li><strong>Huevos Enteros & Claras:</strong> Desayuno base para recuperación muscular.</li>
+        <li><strong>Pescado / Atún / Tilapia:</strong> Proteína ligera de rápida asimilación.</li>
+      </ul>
+    </div>
+
+    <div class="nutri-card">
+      <h4>🍚 2. Carbohidratos de Potencia (Gasolina Limpia)</h4>
+      <p>Para velocidad y cambios de dirección:</p>
+      <ul style="padding-left:16px; margin-top:4px;" id="dynamic-carb-options">
+        <li><strong>Arroz, Pasta o Papa hervida:</strong> Carbohidratos complejos de base.</li>
+        <li><strong>Avena & Pan Integral:</strong> Energía sostenida previa al entrenamiento.</li>
+        <li><strong>Fruta fresca (Plátano / Manzana):</strong> Carga rápida antes de entrar al campo.</li>
+      </ul>
+    </div>
+
+    <div class="nutri-card" style="border-color: rgba(34,197,94,0.4);">
+      <h4 style="color:#86efac;">⚡ 3. Regla de Oro Varonil</h4>
+      <p>Sin excesos de grasa saturada ni azúcares vacíos. Si entrenas pesado fuerza/velocidad y mantienes tu agua, el cuerpo responde con hipertrofia funcional y velocidad explosiva.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="info-modal" onclick="if(event.target===this) toggleInfo(false)">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="font-size:1.02rem; color:#ffffff;">📱 Cómo usar tu App Varonil</h2>
+      <button class="close-btn" onclick="toggleInfo(false)">✕</button>
+    </div>
+    <div class="step-box"><strong>1. Configura tu Perfil:</strong> Selecciona arriba si entrenas en <strong>Gym (Mancuernas)</strong> o en <strong>Casa</strong> y anota tu peso/estatura.</div>
+    <div class="step-box"><strong>2. Enfoque Velocidad & Fuerza:</strong> Los bloques con mancuernas en gym priorizan la fase excéntrica controlada y la subida explosiva para acelerar en ruta o tacklear.</div>
+    <div class="step-box"><strong>3. Respaldo de datos:</strong> Copia tu código JSON si cambias de dispositivo:
+      <textarea class="backup-area" id="backup-json" readonly></textarea>
+      <p style="margin-top:8px">Para restaurar, pega el respaldo en el campo siguiente y confirma.</p><textarea class="backup-area" id="restore-json" placeholder="Pega aquí tu respaldo JSON"></textarea><button class="mini-btn" onclick="restoreBackup()">Restaurar avance</button><p id="storage-status" role="status" style="margin-top:8px"></p>
+      <button class="mini-btn active-tab" style="margin-top:6px;" onclick="copyBackup()">📋 Copiar mi avance</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MASCOTS_SVG = {
+    sad: '<svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="34" r="22" fill="#9ca3af"/><path d="M12 18 L22 24 L16 32 Z" fill="#6b7280"/><path d="M52 18 L42 24 L48 32 Z" fill="#6b7280"/><ellipse cx="32" cy="40" rx="11" ry="8" fill="#e5e7eb"/><circle cx="32" cy="36" r="3.5" fill="#181b20"/><circle cx="24" cy="29" r="2.5" fill="#181b20"/><circle cx="40" cy="29" r="2.5" fill="#181b20"/><path d="M27 44 Q32 40 37 44" stroke="#181b20" stroke-width="2" fill="none"/></svg>',
+    happy: '<svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="34" r="22" fill="#9ca3af"/><path d="M12 14 L24 22 L15 28 Z" fill="#dc2626"/><path d="M52 14 L40 22 L49 28 Z" fill="#dc2626"/><ellipse cx="32" cy="40" rx="11" ry="8" fill="#e5e7eb"/><circle cx="32" cy="36" r="3.5" fill="#181b20"/><circle cx="24" cy="28" r="2.5" fill="#181b20"/><circle cx="40" cy="28" r="2.5" fill="#181b20"/><path d="M26 42 Q32 48 38 42" stroke="#181b20" stroke-width="2.2" fill="none"/><path d="M30 45 Q32 50 34 45" fill="#ef4444"/></svg>',
+    celebrating: '<svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="34" r="22" fill="#9ca3af"/><path d="M12 12 L24 21 L15 27 Z" fill="#dc2626"/><path d="M52 12 L40 21 L49 27 Z" fill="#dc2626"/><ellipse cx="32" cy="40" rx="11" ry="8" fill="#ffffff"/><circle cx="32" cy="36" r="3.5" fill="#181b20"/><path d="M21 28 Q24 24 27 28" stroke="#181b20" stroke-width="2.5" fill="none"/><path d="M37 28 Q40 24 43 28" stroke="#181b20" stroke-width="2.5" fill="none"/><path d="M25 41 Q32 49 39 41 Z" fill="#ef4444"/><polygon points="32,4 34,9 39,9 35,12 36,17 32,14 28,17 29,12 25,9 30,9" fill="#f59e0b"/></svg>'
+  };
+
+  const WEEKS_META = [
+    { num: 1, dates: "Fase 1", phase: "Semana 1: Fuerza Base & Reclutamiento Rápido" },
+    { num: 2, dates: "Fase 2", phase: "Semana 2: Potencia Máxima & Aceleración" },
+    { num: 3, dates: "Fase 3", phase: "Semana 3: Contraste & Resistencia Explosiva" },
+    { num: 4, dates: "Fase 4", phase: "Semana 4: Pico de Velocidad & Transferencia" }
+  ];
+
+  const DAILY_HABITS = [
+    { id: "h_water", title: "Agua Mínima", sub: "3.0 L diarios" },
+    { id: "h_protein", title: "Proteína Limpia", sub: "Meta diaria cumplida" },
+    { id: "h_mobility", title: "Movilidad Articular", sub: "10 min activación" },
+    { id: "h_sleep", title: "Descanso Óptimo", sub: "7.5+ hrs de sueño" }
+  ];
+
+  const TASK_WARMUP = {
+    id: "nn_warm",
+    title: "🔒 NO NEGOCIABLE: Activación Neuromuscular (8 min)",
+    meta: "Obligatorio antes de arrancar cargas o velocidad",
+    pillar: "Prevención",
+    nonNeg: true,
+    how: "1) Movilidad articular de hombros, caderas y tobillos (2 min). 2) Skipping bajo y talones atados en su lugar (2 min). 3) Desplantes dinámicos alternados sin peso (12 reps). 4) Plancha frontal activa con retracción escapular (60s).",
+    feelGood: "✅ Se siente: Temperatura corporal elevada, sistema nervioso alerta y articulaciones lubricadas.",
+    feelBad: "❌ NO se siente: Enfriamiento o tensión estática prolongada antes de velocidad.",
+    why: "Prepara fibras de contracción rápida y protege manguito rotador e ingles."
+  };
+
+  function getPlanForMode(mode) {
+    const isGym = mode === "gym";
+
+    return {
+      lun: {
+        focus: isGym ? "Gym: Tren Superior • Fuerza Explosiva con Mancuernas" : "Casa: Fuerza Superior con Mochila & Peso Corporal",
+        tasks: [
+          TASK_WARMUP,
+          {
+            id: "m_lun1",
+            title: isGym ? "Press de Pecho Inclinado con Mancuernas (Explosivo) [4×8]" : "Lagartijas con Pausa y Salida Explosiva [4×10]",
+            meta: isGym ? "Subida en 1 segundo (explosiva), bajada controlada en 3s • Descanso 75s" : "Descanso 60s • Máxima velocidad al subir",
+            pillar: "Fuerza & Potencia",
+            timer: 75,
+            how: isGym ? "Sostén mancuernas firmes en banco inclinado. Baja controlado en 3 segundos y empuja hacia arriba con máxima velocidad y potencia." : "Baja el pecho al piso, haz una pausa de 1 segundo y sube empujando con fuerza explosiva.",
+            feelGood: "✅ Se siente: Pectorales y hombros trabajando con tensión y potencia.",
+            feelBad: "❌ NO se siente: Dolor en la articulación acromioclavicular.",
+            why: "Desarrolla fuerza de empuje frontal para contacto y tackleo."
+          },
+          {
+            id: "m_lun2",
+            title: isGym ? "Remo con Mancuernas a una mano (Espalda & Grip) [3×10]" : "Remo con Mochila Pesada a una mano [3×12]",
+            meta: "Descanso 60s • Espalda neutra y firme",
+            pillar: "Fuerza & Potencia",
+            timer: 60,
+            how: isGym ? "Apoya rodilla y mano en banco. Jala la mancuerna hacia la cadera apretando la espalda alta y el antebrazo." : "Apoyado en mueble firme, eleva la mochila cargada pegando el codo al costado.",
+            feelGood: "✅ Se siente: Espalda alta firme y antebrazo blindado.",
+            feelBad: "❌ NO se siente: Rotar la columna o encorvarse.",
+            why: "Protege los hombros y mejora el control y agarre del balón."
+          },
+          {
+            id: "m_lun3",
+            title: isGym ? "Press Militar de Hombro con Mancuernas (De pie) [3×10]" : "Press Pike Vertical (Hombros) [3×8]",
+            meta: "Descanso 60s • Core sumamente apretado",
+            pillar: "Fuerza & Potencia",
+            timer: 60,
+            how: isGym ? "De pie con mancuernas a la altura de los hombros, extiende hacia arriba de forma vertical explosiva sin arquear la espalda baja." : "En posición de V invertida, baja la coronilla hacia el piso de forma controlada.",
+            feelGood: "✅ Se siente: Estabilidad en hombros y core de acero.",
+            feelBad: "❌ NO se siente: Lumbar hiperarqueada.",
+            why: "Fortalece el complejo del hombro para lanzamientos y coberturas."
+          }
+        ]
+      },
+      mar: {
+        focus: "Cardio de Alta Intensidad & Capacidad Aeróbica (35 min)",
+        tasks: [
+          TASK_WARMUP,
+          {
+            id: "m_mar1",
+            title: "Intervalos de Sprints o Remo/Bici (25–30 min)",
+            meta: "30 seg sprint / 60 seg trote o caminata suave (x8 rondas)",
+            pillar: "Cardio & Velocidad",
+            timer: 60,
+            how: "Calienta 5 min. Ejecuta 8 rondas de aceleración máxima o sprint al 85-90% durante 30 segundos, seguidas de 60 segundos de recuperación activa.",
+            feelGood: "✅ Se siente: Capacidad pulmonar al límite y quema activa.",
+            feelBad: "❌ NO se siente: Tirones en isquiotibiales por mal calentamiento.",
+            why: "Mejora el VO2 máx y la recuperación entre jugadas intensas de flag."
+          }
+        ]
+      },
+      mie: {
+        focus: isGym ? "Gym: Tren Inferior • Sentadilla & Desplantes con Mancuernas" : "Casa: Pierna & Potencia con Mochila",
+        tasks: [
+          TASK_WARMUP,
+          {
+            id: "m_mie1",
+            title: isGym ? "Sentadilla Goblet con Mancuerna Pesada [4×10]" : "Sentadilla Búlgara con Mochila [3×8 por pierna]",
+            meta: "Descanso 90s • Profundidad y control total",
+            pillar: "Fuerza & Potencia",
+            timer: 90,
+            how: isGym ? "Sostén una mancuerna pesada vertical frente al pecho. Baja la cadera manteniendo talones anclados y sube explosivo." : "Con pie trasero en silla, baja controlado y sube con fuerza.",
+            feelGood: "✅ Se siente: Cuádriceps y glúteos trabajando con máxima estabilidad.",
+            feelBad: "❌ NO se siente: Desplome de rodillas hacia adentro.",
+            why: "Potencia la arrancada en salida de línea y frenos en seco."
+          },
+          {
+            id: "m_mie2",
+            title: isGym ? "Zancadas / Desplantes Dinámicos con Mancuernas [3×12 total]" : "Desplantes hacia atrás con Mochila [3×10 por pierna]",
+            meta: "Descanso 60s • Paso fluido",
+            pillar: "Fuerza & Potencia",
+            timer: 60,
+            how: isGym ? "Sostén dos mancuernas a los costados. Da un paso al frente o atrás bajando la rodilla con elegancia y estabilidad." : "Paso largo hacia atrás controlando la rodilla de apoyo.",
+            feelGood: "✅ Se siente: Estabilidad en rodillas y potencia en cada pierna.",
+            feelBad: "❌ NO se siente: Impacto seco de la rodilla en el suelo.",
+            why: "Previene lesiones de ligamentos y mejora la agilidad lateral."
+          }
+        ]
+      },
+      jue: {
+        focus: "Agilidad, Pliometría & Cambio de Dirección (25 min)",
+        tasks: [
+          TASK_WARMUP,
+          {
+            id: "m_jue1",
+            title: "Trabajo de Pies & Saltos Pliométricos Suaves",
+            meta: "3 series de 45 segundos por ejercicio",
+            pillar: "Agilidad",
+            timer: 45,
+            how: "1) Saltos laterales cortos sobre una línea imaginaria (rapidísimos). 2) Trote con rodillas arriba en 5 metros y frenado seco en 1 segundo. 3) Saltos al cajón o banco a una altura moderada con aterrizaje silencioso.",
+            feelGood: "✅ Se siente: Tobillos reactivos y reflejos rápidos.",
+            feelBad: "❌ NO se siente: Caídas pesadas con impacto directo en rótula.",
+            why: "Optimiza la capacidad de reacción y velocidad de corte en el campo."
+          }
+        ]
+      },
+      vie: {
+        focus: isGym ? "Gym: Full Body Explosivo (Mancuernas + Potencia)" : "Casa: Full Body Funcional con Mochila",
+        tasks: [
+          TASK_WARMUP,
+          {
+            id: "m_vie1",
+            title: isGym ? "Clean & Press con Mancuernas (Movimiento Completo) [4×8]" : "Thrusters con Mochila [4×10]",
+            meta: "Descanso 75s • Potencia desde la cadera hacia arriba",
+            pillar: "Fuerza & Potencia",
+            timer: 75,
+            how: isGym ? "Con dos mancuernas al lado de las piernas, haz un ligero salto de cadera para subirlas a los hombros y desde ahí extiéndete hacia arriba en un solo flujo explosivo." : "Sentadilla profunda con mochila y al subir extiende brazos hacia el cielo.",
+            feelGood: "✅ Se siente: Todo el cuerpo conectado transmitiendo fuerza.",
+            feelBad: "❌ NO se siente: Perder la curvatura natural de la espalda.",
+            why: "El ejercicio rey de transferencia atlética y potencia total."
+          },
+          {
+            id: "m_vie2",
+            title: isGym ? "Peso Muerto Rumano con Mancuernas [3×10]" : "Peso Muerto con Mochila y Piernas Semirrígidas [3×12]",
+            meta: "Descanso 60s • Estiramiento posterior controlado",
+            pillar: "Fuerza & Potencia",
+            timer: 60,
+            how: isGym ? "Espalda totalmente recta, lleva la cadera hacia atrás sintiendo tensión en isquiotibiales (parte trasera del muslo) y regresa contrayendo glúteos." : "Flexión de cadera con mochila pegada al cuerpo.",
+            feelGood: "✅ Se siente: Isquios y glúteos trabajando con fuerza.",
+            feelBad: "❌ NO se siente: Encorvar la zona lumbar.",
+            why: "Potencia la velocidad lineal de sprint y protege la espalda baja."
+          }
+        ]
+      },
+      sab: {
+        focus: "Core Blindado, Estabilidad & Movilidad (25 min)",
+        tasks: [
+          {
+            id: "m_sab1",
+            title: "Bloque de Core Integral & Planchas Dinámicas",
+            meta: "45s por ejercicio x 3 rondas sin parar",
+            pillar: "Core & Movilidad",
+            timer: 45,
+            how: "1) Plancha baja con desplazamiento de antebrazos. 2) Plancha lateral con elevación de pierna (30s c/u). 3) Dead Bug (Bicho muerto) lento y controlado. 4) Postura de perro boca abajo y estiramiento profundo de cadera.",
+            feelGood: "✅ Se siente: Abdomen firme y columna completamente liberada.",
+            feelBad: "❌ NO se siente: Tensión en el cuello o dolor lumbar.",
+            why: "Un core blindado previene lesiones y transfiere toda la fuerza de piernas a brazos."
+          }
+        ]
+      },
+      dom: {
+        focus: "Domingo de Descanso Total & Recuperación",
+        tasks: [
+          {
+            id: "m_dom1",
+            title: "🌟 Descanso y Recarga Muscular",
+            meta: "Cero entrenamiento obligatorio • Hidratación alta",
+            pillar: "Descanso",
+            how: "Disfruta tu día, hidrátate correctamente, consume tus porciones limpias y revisa tus estadísticas en la pestaña 'Logros'.",
+            feelGood: "✅ Se siente: Músculos reparándose y alta motivación.",
+            feelBad: "❌ NO se siente: Ansiedad por entrenar en día libre.",
+            why: "El crecimiento muscular y la ganancia de velocidad ocurren durante el descanso."
+          }
+        ]
+      }
+    };
+  }
+
+  let storageOK = true;
+  function readState() {
+    try {
+      const key = "pitbulls_varonil_v1";
+      localStorage.setItem(key + "_test", "1"); localStorage.removeItem(key + "_test");
+      return JSON.parse(localStorage.getItem(key) || "null");
+    } catch (e) { storageOK = false; return null; }
+  }
+  let state = readState();
+  if (!state) {
+    state = { currentWeek: 1, currentDay: "lun", playerName: "", modeGym: "gym", weight: "", height: "", weeks: {} };
+    for (let i = 1; i <= 4; i++) {
+      state.weeks[i] = { checks: {}, habits: {}, fatigue: "" };
+    }
+  }
+
+  let timerInt = null, secLeft = 0, timerDeadline = 0;
+
+  function saveState() {
+    try { localStorage.setItem("pitbulls_varonil_v1", JSON.stringify(state)); }
+    catch(e) { storageOK = false; }
+    showStorageStatus();
+  }
+
+  function savePlayerMeta() {
+    state.playerName = document.getElementById("inp-player-name").value;
+    state.modeGym = document.getElementById("inp-mode-gym").value;
+    saveState();
+    updateScreenshotDash();
+  }
+
+  function calcWeekStats(wkNum) {
+    const plan = getPlanForMode(state.modeGym || "gym");
+    const wObj = state.weeks[wkNum];
+    const checks = wObj.checks || {};
+    const habits = wObj.habits || {};
+
+    let total = 0, done = 0;
+    const pillars = {
+      "Prevención": { total: 0, done: 0, color: "#dc2626" },
+      "Fuerza & Potencia": { total: 0, done: 0, color: "#f8fafc" },
+      "Cardio & Velocidad": { total: 0, done: 0, color: "#f59e0b" },
+      "Agilidad": { total: 0, done: 0, color: "#a1a1aa" },
+      "Core & Movilidad": { total: 0, done: 0, color: "#38bdf8" },
+      "Descanso": { total: 0, done: 0, color: "#a1a1aa" },
+      "Hábitos Diarios": { total: 0, done: 0, color: "#22c55e" }
+    };
+
+    Object.keys(plan).forEach(d => {
+      plan[d].tasks.forEach(t => {
+        total++;
+        const pKey = pillars[t.pillar] ? t.pillar : "Fuerza & Potencia";
+        pillars[pKey].total++;
+        if (checks[taskKey(d,t.id)]) {
+          done++;
+          pillars[pKey].done++;
+        }
+      });
+    });
+
+    Object.keys(plan).forEach(d => {
+      DAILY_HABITS.forEach(h => {
+        const key = `${d}_${h.id}`;
+        total++;
+        pillars["Hábitos Diarios"].total++;
+        if (habits[key]) {
+          done++;
+          pillars["Hábitos Diarios"].done++;
+        }
+      });
+    });
+
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    return { total, done, pct, pillars };
+  }
+
+  function switchView(view) {
+    const isDash = view === "dashboard";
+    document.getElementById("tracker-view").style.display = isDash ? "none" : "block";
+    document.getElementById("dashboard-view").style.display = isDash ? "block" : "none";
+    document.getElementById("btn-view-tracker").classList.toggle("active-view", !isDash);
+    document.getElementById("btn-view-dash").classList.toggle("active-view", isDash);
+    if (isDash) renderDashboard();
+    else renderTracker();
+  }
+
+  function changeWeek(delta) {
+    const next = state.currentWeek + delta;
+    if (next < 1 || next > 4) return;
+    state.currentWeek = next;
+    saveState();
+    renderTracker();
+  }
+
+  function selectDay(day) {
+    state.currentDay = day;
+    saveState();
+    renderTracker();
+  }
+
+  function renderTracker() {
+    const wk = state.currentWeek;
+    const day = state.currentDay;
+    const meta = WEEKS_META[wk - 1];
+
+    document.getElementById("inp-player-name").value = state.playerName || "";
+    document.getElementById("inp-mode-gym").value = state.modeGym || "gym";
+    document.getElementById("week-title").textContent = `Semana ${wk} • ${meta.dates}`;
+    document.getElementById("week-phase").textContent = meta.phase;
+    document.getElementById("prev-week-btn").disabled = wk === 1;
+    document.getElementById("next-week-btn").disabled = wk === 4;
+
+    document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("dtab-" + day).classList.add("active");
+
+    const hGrid = document.getElementById("daily-habits-grid");
+    hGrid.innerHTML = "";
+    const wHabits = state.weeks[wk].habits || {};
+    let dayHabitsDone = 0;
+
+    DAILY_HABITS.forEach(h => {
+      const hKey = `${day}_${h.id}`;
+      const isChk = !!wHabits[hKey];
+      if (isChk) dayHabitsDone++;
+      const chip = document.createElement("div");
+      chip.className = "habit-chip" + (isChk ? " checked" : "");
+      chip.onclick = () => toggleHabit(hKey);
+      chip.innerHTML = `
+        <div class="h-box">✓</div>
+        <div class="h-text">
+          <strong>${h.title}</strong>
+          <small>${h.sub}</small>
+        </div>
+      `;
+      hGrid.appendChild(chip);
+    });
+
+    const plan = getPlanForMode(state.modeGym || "gym");
+    const dayObj = plan[day];
+    document.getElementById("day-focus-label").textContent = dayObj.focus;
+
+    const checks = state.weeks[wk].checks || {};
+    const container = document.getElementById("tasks-container");
+    container.innerHTML = "";
+
+    let dayTaskTotal = 0, dayTaskDone = 0;
+    dayObj.tasks.forEach(t => {
+      dayTaskTotal++;
+      const isDone = !!checks[taskKey(day,t.id)];
+      if (isDone) dayTaskDone++;
+
+      const card = document.createElement("div");
+      card.className = "task-card" + (isDone ? " done" : "") + (t.nonNeg ? " non-negotiable" : "");
+      const timerBtn = t.timer ? `<button class="mini-btn timer" onclick="startTimer(${t.timer})">⏱ ${t.timer}s</button>` : "";
+      const reqBadge = t.nonNeg ? `<span class="pillar-tag req-tag">No Negociable</span>` : "";
+
+      card.innerHTML = `
+        <div class="task-row" onclick="toggleTask('${t.id}')">
+          <div class="chk-box">✓</div>
+          <div class="task-content">
+            <div class="task-title">${t.title}</div>
+            <div class="task-meta">${t.meta}</div>
+            <div class="tags-row">
+              ${reqBadge}
+              <span class="pillar-tag">${t.pillar}</span>
+            </div>
+          </div>
+        </div>
+        <div class="task-btns">
+          <button class="mini-btn" id="btn-how-${t.id}" onclick="toggleDetail('${t.id}', 'how')">🎯 Técnica</button>
+          <button class="mini-btn" id="btn-why-${t.id}" onclick="toggleDetail('${t.id}', 'why')">💡 ¿Por qué?</button>
+          ${timerBtn}
+        </div>
+        <div class="detail-panel" id="panel-how-${t.id}">
+          <strong>Ejecución recomendada:</strong> ${t.how}
+          <span class="feel-good">${t.feelGood}</span>
+          <span class="feel-bad">${t.feelBad}</span>
+        </div>
+        <div class="detail-panel" id="panel-why-${t.id}">
+          <strong>Transferencia al campo:</strong> ${t.why}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    const wkStats = calcWeekStats(wk);
+    const todayDone = dayTaskDone + dayHabitsDone;
+    const todayTotal = dayTaskTotal + DAILY_HABITS.length;
+    document.getElementById("week-prog-text").textContent = `Sem ${wk}: ${wkStats.pct}% • Hoy: ${todayDone}/${todayTotal}`;
+    document.getElementById("week-prog-fill").style.width = wkStats.pct + "%";
+
+    const todayPct = todayTotal > 0 ? Math.round((todayDone / todayTotal) * 100) : 0;
+    const mascotBox = document.getElementById("mascot-box");
+    if (todayPct >= 100) {
+      mascotBox.innerHTML = MASCOTS_SVG.celebrating;
+    } else if (todayPct >= 40) {
+      mascotBox.innerHTML = MASCOTS_SVG.happy;
+    } else {
+      mascotBox.innerHTML = MASCOTS_SVG.sad;
+    }
+
+    document.getElementById("inp-fatigue").value = state.weeks[wk].fatigue || "";
+    updateScreenshotDash();
+  }
+
+  function updateScreenshotDash() {
+    const wk = state.currentWeek;
+    const wkStats = calcWeekStats(wk);
+    const name = state.playerName ? state.playerName : "Sin Nombre";
+    document.getElementById("msd-player-tag").textContent = `Atleta: ${name}`;
+    document.getElementById("msd-week-num").textContent = `Sem ${wk}`;
+    document.getElementById("msd-wk-pct").textContent = wkStats.pct + "%";
+
+    const wHabits = state.weeks[wk].habits || {};
+    const day = state.currentDay;
+    let dayHabitsDone = 0;
+    DAILY_HABITS.forEach(h => {
+      if (wHabits[`${day}_${h.id}`]) dayHabitsDone++;
+    });
+    document.getElementById("msd-habits-count").textContent = `${dayHabitsDone}/4`;
+    document.getElementById("msd-status-text").textContent = wkStats.pct >= 70 ? "¡Excelente nivel! 🚀" : "¡A darle con todo! 💪";
+  }
+
+  function toggleHabit(hKey) {
+    const wk = state.currentWeek;
+    if (!state.weeks[wk].habits) state.weeks[wk].habits = {};
+    state.weeks[wk].habits[hKey] = !state.weeks[wk].habits[hKey];
+    saveState();
+    if (navigator.vibrate) navigator.vibrate(15);
+    renderTracker();
+  }
+
+  function taskKey(day,id) { return id === "nn_warm" ? day + "_" + id : id; }
+
+  function toggleTask(id) {
+    const wk = state.currentWeek;
+    const key = taskKey(state.currentDay,id);
+    state.weeks[wk].checks[key] = !state.weeks[wk].checks[key];
+    saveState();
+    if (navigator.vibrate) navigator.vibrate(15);
+    renderTracker();
+  }
+
+  function toggleDetail(id, type) {
+    const target = document.getElementById(`panel-${type}-${id}`);
+    const otherType = type === "how" ? "why" : "how";
+    const other = document.getElementById(`panel-${otherType}-${id}`);
+    other.classList.remove("open");
+    document.getElementById(`btn-${otherType}-${id}`).classList.remove("active-tab");
+
+    const isOpen = target.classList.toggle("open");
+    document.getElementById(`btn-${type}-${id}`).classList.toggle("active-tab", isOpen);
+  }
+
+  function saveWeekMetrics() {
+    const wk = state.currentWeek;
+    state.weeks[wk].fatigue = document.getElementById("inp-fatigue").value;
+    saveState();
+  }
+
+  function renderDashboard() {
+    let activeWeeks = 0, sumPct = 0, bestWk = "-", bestPct = -1;
+    const barsWrap = document.getElementById("weekly-bars");
+    const listWrap = document.getElementById("weeks-list");
+    barsWrap.innerHTML = "";
+    listWrap.innerHTML = "";
+
+    for (let i = 1; i <= 4; i++) {
+      const st = calcWeekStats(i);
+      const meta = WEEKS_META[i - 1];
+      if (st.done > 0) {
+        activeWeeks++;
+        sumPct += st.pct;
+        if (st.pct > bestPct) { bestPct = st.pct; bestWk = `Sem ${i} (${st.pct}%)`; }
+      }
+
+      let barColor = "#3f3f46";
+      if (st.done > 0) {
+        barColor = st.pct >= 85 ? "#22c55e" : (st.pct >= 65 ? "#f59e0b" : "#dc2626");
+      }
+
+      const col = document.createElement("div");
+      col.className = "bar-col" + (i === state.currentWeek ? " current" : "");
+      col.onclick = () => { state.currentWeek = i; saveState(); switchView("tracker"); };
+      col.innerHTML = `
+        <div class="bar-pct">${st.done > 0 ? st.pct + "%" : "0%"}</div>
+        <div class="bar-stick" style="height:${Math.max(st.pct, 6)}%; background:${barColor};"></div>
+        <div class="bar-lbl">Sem ${i}</div>
+      `;
+      barsWrap.appendChild(col);
+
+      const wData = state.weeks[i];
+      const fatText = wData.fatigue ? `🛡️ Fatiga: Nivel ${wData.fatigue}/5` : meta.phase;
+
+      const row = document.createElement("div");
+      row.className = "week-row-item";
+      row.onclick = () => { state.currentWeek = i; saveState(); switchView("tracker"); };
+      row.innerHTML = `
+        <div>
+          <strong style="color:#ffffff;">Semana ${i}</strong> <span style="color:var(--muted);">(${meta.dates})</span>
+          <div style="font-size:0.68rem; color:var(--muted); margin-top:2px;">${fatText}</div>
+        </div>
+        <span class="badge-pill" style="background:${barColor}28; color:${st.done > 0 ? barColor : '#a1a1aa'};">
+          ${st.done}/${st.total} (${st.pct}%)
+        </span>
+      `;
+      listWrap.appendChild(row);
+    }
+
+    document.getElementById("kpi-avg").textContent = activeWeeks > 0 ? Math.round(sumPct / activeWeeks) + "%" : "0%";
+    document.getElementById("kpi-best-wk").textContent = bestWk;
+    document.getElementById("kpi-countdown").textContent = `${5 - state.currentWeek} sem`;
+
+    const curHabits = state.weeks[state.currentWeek].habits || {};
+    const daysList = Object.keys(getPlanForMode(state.modeGym || "gym"));
+    const hStatsGrid = document.getElementById("habit-stats-grid");
+    hStatsGrid.innerHTML = "";
+
+    DAILY_HABITS.forEach(h => {
+      let count = 0;
+      daysList.forEach(d => { if (curHabits[`${d}_${h.id}`]) count++; });
+      const hPct = Math.round((count / daysList.length) * 100);
+      const hColor = hPct >= 80 ? "#22c55e" : (hPct >= 50 ? "#f59e0b" : "#dc2626");
+      hStatsGrid.innerHTML += `
+        <div class="h-stat-box">
+          <div class="h-stat-top">
+            <span style="color:#ffffff;">${h.title}</span>
+            <span style="color:${hColor};">${count}/7d</span>
+          </div>
+          <div class="h-stat-bar">
+            <div class="h-stat-fill" style="width:${hPct}%; background:${hColor};"></div>
+          </div>
+        </div>
+      `;
+    });
+
+    const curStats = calcWeekStats(state.currentWeek);
+    const pWrap = document.getElementById("pillars-container");
+    pWrap.innerHTML = "";
+    Object.keys(curStats.pillars).forEach(pName => {
+      const p = curStats.pillars[pName];
+      if (p.total === 0) return;
+      const pPct = Math.round((p.done / p.total) * 100);
+      pWrap.innerHTML += `
+        <div class="pillar-row">
+          <div class="pillar-top">
+            <span style="color:#ffffff;">${pName}</span>
+            <span style="color:${p.color};">${p.done}/${p.total} (${pPct}%)</span>
+          </div>
+          <div class="pillar-track">
+            <div class="pillar-fill" style="width:${pPct}%; background:${p.color};"></div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function toggleNutri(show) {
+    if (show) {
+      if (state.weight) document.getElementById("inp-weight").value = state.weight;
+      if (state.height) document.getElementById("inp-height").value = state.height;
+      calcPortions();
+    }
+    document.getElementById("nutri-modal").classList.toggle("open", show);
+  }
+
+  function calcPortions() {
+    let rawW = document.getElementById("inp-weight").value.replace(',', '.');
+    let rawH = document.getElementById("inp-height").value.replace(',', '.');
+    const w = parseFloat(rawW);
+    const h = parseFloat(rawH);
+    
+    if (isNaN(w) || w <= 0) return;
+
+    state.weight = document.getElementById("inp-weight").value;
+    state.height = document.getElementById("inp-height").value;
+    saveState();
+
+    let idealW = h > 152 ? 48 + (1.1 * (h - 152)) : 65;
+    let noteTarget = "";
+    let protFactor = 1.8;
+    let carbFactor = 3.2;
+
+    if (w > (idealW + 4)) {
+      protFactor = 2.0;
+      carbFactor = 2.8;
+      noteTarget = "🔥 Ajuste: Estás ligeramente arriba de tu peso ideal. Aplicamos un <strong>DÉFICIT MUY SUTIL</strong> para oxidación de grasa sin perder potencia.";
+    } else if (w < (idealW - 4)) {
+      protFactor = 1.8;
+      carbFactor = 3.5;
+      noteTarget = "⚡ Ajuste: Estás en rango delgado. <strong>CERO BULKING SUCIO</strong>: calorías controladas para ganancia limpia y funcional.";
+    } else {
+      noteTarget = "🎯 Ajuste: Estás en tu peso óptimo de rendimiento. Calorías de mantenimiento y recomposición corporal.";
+    }
+
+    const protG = Math.round(w * protFactor);
+    const carbG = Math.round(w * carbFactor);
+    const waterL = Math.max(2.5, Math.round((w * 0.045) * 10) / 10).toFixed(1);
+
+    const palms = Math.max(3, Math.round(protG / 30));
+    const fists = Math.max(3, Math.round(carbG / 50));
+
+    document.getElementById("res-prot").textContent = `~${protG}g`;
+    document.getElementById("res-carb").textContent = `~${carbG}g`;
+    document.getElementById("res-water").textContent = `${waterL} L`;
+    
+    document.getElementById("portion-visual-tip").innerHTML = 
+      `💡 Para tus <strong>${w} kg y ${h || '---'} cm</strong>: Aprox. <strong>${palms} palmas de tu mano</strong> de proteína y <strong>${fists} puños cerrados</strong> de carbohidratos limpios al día.<br><br>${noteTarget}`;
+
+    const meatCups = (protG / 120).toFixed(1);
+    const riceCups = (carbG / 180).toFixed(1);
+
+    document.getElementById("dynamic-prot-options").innerHTML = `
+      <li><strong>Carne Molida / Arrachera Magra:</strong> Aprox. ${meatCups} porciones del tamaño de la palma de tu mano repartidas en tus comidas.</li>
+      <li><strong>Huevos Enteros & Claras:</strong> 3 a 4 huevos en el desayuno + claras extra para completar tu proteína.</li>
+      <li><strong>Pescado / Atún / Tilapia:</strong> 1 lata o filete grande por porción principal.</li>
+    `;
+
+    document.getElementById("dynamic-carb-options").innerHTML = `
+      <li><strong>Arroz, Pasta o Papa:</strong> Aprox. ${riceCups} tazas cocidas distribuidas antes y después de entrenar.</li>
+      <li><strong>Avena & Pan Integral:</strong> 1 taza de avena o 2-3 rebanadas de pan para tu energía matutina.</li>
+      <li><strong>Fruta fresca (Plátano / Manzana):</strong> 1 a 2 piezas antes de entrenar para carga glucémica rápida.</li>
+    `;
+  }
+
+
+  function toggleInfo(show) {
+    if (show) { document.getElementById("backup-json").value = JSON.stringify(state); showStorageStatus(); }
+    document.getElementById("info-modal").classList.toggle("open", show);
+  }
+
+  function showStorageStatus() {
+    const el = document.getElementById("storage-status");
+    const msg = storageOK ? "Almacenamiento local disponible en esta sesión. Comprueba que se conserva al reabrir el atajo." : "No se puede guardar localmente. Copia tu respaldo antes de cerrar.";
+    if (el) el.textContent = msg;
+    const warning = document.getElementById("storage-warning");
+    if (warning) warning.hidden = storageOK;
+  }
+  async function copyBackup() {
+    const el = document.getElementById("backup-json");
+    el.value = JSON.stringify(state);
+    try { await navigator.clipboard.writeText(el.value); alert("Respaldo copiado."); }
+    catch(e) { el.focus(); el.select(); el.setSelectionRange(0,el.value.length); if(document.execCommand("copy")) alert("Respaldo copiado."); else alert("Selecciona y copia el texto manualmente."); }
+  }
+  function restoreBackup() {
+    try {
+      const x = JSON.parse(document.getElementById("restore-json").value);
+      const obj = v => v && typeof v === "object" && !Array.isArray(v);
+      if (!obj(x) || !Number.isInteger(x.currentWeek) || x.currentWeek<1 || x.currentWeek>4 || !["lun","mar","mie","jue","vie","sab","dom"].includes(x.currentDay) || !["gym","casa"].includes(x.modeGym) || !obj(x.weeks) || typeof x.playerName !== "string") throw Error();
+      const restored = { currentWeek:x.currentWeek, currentDay:x.currentDay, modeGym:x.modeGym, playerName:x.playerName, weight:String(x.weight||""),height:String(x.height||""),weeks:{} };
+      for(let i=1;i<=4;i++){ const w=x.weeks[i]; if(!obj(w)||!obj(w.checks)||!obj(w.habits)) throw Error(); restored.weeks[i]={checks:Object.fromEntries(Object.entries(w.checks).filter(([k,v])=>typeof v === "boolean")),habits:Object.fromEntries(Object.entries(w.habits).filter(([k,v])=>typeof v === "boolean")),fatigue:["1","2","3","4","5"].includes(w.fatigue)?w.fatigue:""}; }
+      if(!confirm("¿Reemplazar el progreso actual con este respaldo?")) return;
+      state=restored; saveState(); switchView("tracker"); toggleInfo(false);
+    } catch(e) { alert("Respaldo inválido. No se modificó el progreso."); }
+  }
+
+  function playBeep() {
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.4);
+    } catch(e) {}
+  }
+
+  function startTimer(sec) {
+    stopTimer();
+    secLeft = sec;
+    timerDeadline = Date.now() + sec * 1000;
+    updateClock();
+    timerInt = setInterval(() => {
+      secLeft = Math.max(0, Math.ceil((timerDeadline - Date.now()) / 1000));
+      updateClock();
+      if (secLeft <= 0) {
+        stopTimer();
+        document.getElementById("timer-clock").textContent = "¡LISTO!";
+        playBeep();
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      }
+    }, 200);
+  }
+
+  function stopTimer() {
+    if (timerInt) { clearInterval(timerInt); timerInt = null; }
+    document.getElementById("timer-clock").textContent = "00:00";
+  }
+
+  function updateClock() {
+    const m = Math.floor(secLeft / 60).toString().padStart(2, "0");
+    const s = (secLeft % 60).toString().padStart(2, "0");
+    document.getElementById("timer-clock").textContent = `${m}:${s}`;
+  }
+
+  switchView("tracker");
+  showStorageStatus();
+</script>
+
+
+<div class="modal-bg" id="install-modal" onclick="if(event.target===this) toggleInstallModal(false)">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="font-size:1.02rem; color:#ffffff;">📲 Instalar Campamento Varonil en tu Celular</h2>
+      <button class="close-btn" onclick="toggleInstallModal(false)">✕</button>
+    </div>
+
+    <div class="nutri-card" style="border-color: rgba(220,38,38,0.45);">
+      <h4>🤖 Si usas Android (Chrome / Edge)</h4>
+      <p>1. Toca los tres puntos <strong>[ ⋮ ]</strong> en la esquina superior derecha de tu navegador.<br>
+      2. Selecciona la opción <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.<br>
+      3. Confirma el acceso directo y ¡listo! Se abrirá como app web a pantalla completa.</p>
+      <div style="margin-top:10px;">
+        <button class="mini-btn active-tab" id="androidInstallTrigger" style="width:100%; padding:9px; font-weight:800;">🚀 Instalar Automáticamente (Android)</button>
+      </div>
+    </div>
+
+    <div class="nutri-card">
+      <h4>🍏 Si usas iPhone / iPad (Safari)</h4>
+      <p>1. Abre la dirección HTTPS de Pitbulls Tracker en <strong>Safari</strong>.<br>
+      2. Toca el botón de compartir <strong>[ ↗ ]</strong> en la barra inferior de Safari.<br>
+      3. Desplázate hacia abajo en el menú y selecciona <strong>"Agregar a pantalla de inicio"</strong>.<br>
+      4. Activa <strong>"Abrir como app web"</strong> si aparece. Toca en <strong>"Agregar"</strong> arriba a la derecha. ¡Aparecerá en tu pantalla de inicio con su icono!</p>
+    </div>
+
+    <div class="nutri-card" style="border-color: rgba(34,197,94,0.4);">
+      <h4 style="color:#86efac;">⚡ Ventajas de tenerla instalada</h4>
+      <p>• Después de la primera carga, la app puede funcionar offline.<br>
+      • El guardado depende del visor. Usa Datos para respaldar tu progreso.<br>
+      • Sin barras de navegación molestas del navegador.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleInstallModal(show) {
+    document.getElementById('install-modal').classList.toggle('open', show);
+  }
+
+  // Si está en Android y soporta beforeinstallprompt, disparamos el prompt automático al hacer clic en el botón del modal
+  const androidBtn = document.getElementById('androidInstallTrigger');
+  androidBtn.addEventListener('click', async () => {
+    if (window.deferredPrompt) {
+      window.deferredPrompt.prompt();
+      const { outcome } = await window.deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        toggleInstallModal(false);
+      }
+      window.deferredPrompt = null;
+    } else {
+      alert("Para instalarla en Android, abre el menú [ ⋮ ] de tu navegador y selecciona 'Instalar aplicación' o 'Agregar a la pantalla principal'.");
+    }
+  });
+
+  // Guardamos globalmente el deferredPrompt de la PWA
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    window.deferredPrompt = e;
+  });
+</script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(e => console.warn('Offline no disponible', e)));
+}
+</script>
+</body>
+</html>
