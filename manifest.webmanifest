@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Pitbulls",
-  "short_name": "Pitbulls",
+  "name": "Pitbulls Tracker",
+  "short_name": "Pitbulls Tracker",
   "lang": "es-MX",
   "start_url": "./",
   "scope": "./",
